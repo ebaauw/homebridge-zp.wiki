@@ -17,7 +17,7 @@ A zone is controlled through its master zone player.
 This is the only zone player in the zone that's visible in the Sonos app.
 The other, hidden, zone players are slaves (stereo pair) or satellites (home theatre).
 Typically the zone setup is static, and changes only when you rearrange your rooms, or acquire more zone players.
-Internally, a Sonos Boost or Sonos Bridge is also a zone, but with a hidden master.
+Technically, a Sonos Boost or Sonos Bridge is also a zone, but with a hidden master.
 
 To see the topology of zones and zone players, use:
 ```
@@ -33,6 +33,7 @@ Unlike zones, the group setup is dynamic, and changes regularly.
 
 To see the groups, look at the inappropriately named _Rooms_ view in the Sonos app.
 Unlike the _Room Settings_, which actually shows the zones, the _Rooms_ view shows the zone groups.
+Technically, a standalone zone is a zone group consisting of only a coordinator zone.
 
 
 ## Universal Plug and Play
