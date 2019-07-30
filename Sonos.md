@@ -35,19 +35,19 @@ To see the groups, look at the inappropriately named _Rooms_ view in the Sonos a
 Unlike the _Room Settings_, which actually shows the zones, the _Rooms_ view shows the zone groups.
 Technically, a standalone zone is a zone group consisting of only a coordinator zone.
 
-
 ## Universal Plug and Play
 ### Discovery
 Technically, a zone player follows the Universal Plug and Play protocol.
 
 To search for zone players, use:
 ```
-$ upnp -z
+$ npx upnp -z
 ```
 To monitor zone player device announcements, use:
 ```
-$ upnp -dz
+$ npx upnp -dz
 ```
+
 ### Device Description
 Each zone player implements a web server on port 1400.
 This web server is used to control the zone player and to document its API.
@@ -62,6 +62,7 @@ To view the device description, translated to JSON, use:
 ```
 $ zp -H xx.xx.xx.xx description
 ```
+
 ### Services
 Each device provides a number of services, described in the corresponding service control point definition (SCDP), in `/xml/`_service_`1.xml`.
 Each service provides a control endpoint, `/`_device_`/`_service_`/Control` for sending SOAP actions, and an event subscription endpoint, `/`_device_`/`_service_`/Event` for subscribing to event notifications.
@@ -86,6 +87,12 @@ Device          | Service                 | Used for
 `MediaRenderer` | `RenderingControl`      | Controlling volume and equaliser settings per zone.
 `MediaServer`   | `ContentDirectory`      | Discovering Sonos favourites.
  
+To see which services `homebridge-zp` has subscribed to, look for a line in the Homebridge log:
+```
+[7/30/2019, 5:36:51 PM] [Sonos] listening on http://192.168.xx.xx:57532/notify
+```
+and copy/paste that URL into you web browser.
+
 To see which SOAP actions `homebridge-zp` sends to each zone player, and which events it receives, run Homebridge with debugging enabled (`homebridge -D`).
 
 To see the payload, translated to JSON, of the SOAP actions issued by `homebridge-zp` or by `zp`, set the `DEBUG` environment variable to `ZpClient:request:*`.
