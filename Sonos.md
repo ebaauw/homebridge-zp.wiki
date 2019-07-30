@@ -87,11 +87,11 @@ Device          | Service                 | Used for
 `MediaRenderer` | `RenderingControl`      | Controlling volume and equaliser settings per zone.
 `MediaServer`   | `ContentDirectory`      | Discovering Sonos favourites.
  
-To see which services `homebridge-zp` has subscribed to, look for a line in the Homebridge log:
+To see which services by which zone players `homebridge-zp` has subscribed to, look for a line in the Homebridge log:
 ```
 [7/30/2019, 5:36:51 PM] [ZP] listening on http://192.168.xx.xx:57532/notify
 ```
-and copy/paste that URL into you web browser.
+and open that URL in your web browser.
 
 To see which SOAP actions `homebridge-zp` sends to each zone player, and which events it receives, run Homebridge with debugging enabled (`homebridge -D`).
 
