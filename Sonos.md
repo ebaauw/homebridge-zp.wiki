@@ -89,7 +89,7 @@ Device          | Service                 | Used for
  
 To see which services `homebridge-zp` has subscribed to, look for a line in the Homebridge log:
 ```
-[7/30/2019, 5:36:51 PM] [Sonos] listening on http://192.168.xx.xx:57532/notify
+[7/30/2019, 5:36:51 PM] [ZP] listening on http://192.168.xx.xx:57532/notify
 ```
 and copy/paste that URL into you web browser.
 
