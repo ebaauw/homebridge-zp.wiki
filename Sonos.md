@@ -25,7 +25,7 @@ zp -H xx.xx.xx.xx topology
 ```
 
 ## Zone Group
-Zones can be joined to form a zone group, rooms that synchronously play the same music.
+Zones can be joined to form a zone group, rooms that play the same music synchronised.
 The group is controlled by its coordinator (or rather: by the master zone player of the coordinator zone).
 The coordinator connects to the music stream.
 The members (or rather: the master zone players of the member zones) connect to the coordinator.
