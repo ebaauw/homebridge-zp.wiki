@@ -32,7 +32,7 @@ The members (or rather: the master zone players of the member zones) connect to 
 Unlike zones, the group setup is dynamic, and changes regularly.
 
 To see the groups, look at the inappropriately named _Rooms_ view in the Sonos app.
-Unlike the _Room Settings_ 
+Unlike the _Room Settings_, which actually shows the zones, the _Rooms_ view shows the groups.
 
 
 ## Universal Plug and Play
