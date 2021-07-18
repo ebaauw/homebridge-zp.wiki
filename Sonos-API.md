@@ -4,7 +4,7 @@ This API is based on SOAP over HTTP; each zone player provides a web server (on 
 The request and response payloads consist of XML, enclosed in SOAP envelopes.
 The zone players in a household communicate with each other using the same API.
 
-As far as I know, there's no formal documentation of the Sonos API available online, but it is fully described on the zone player itself, in line with the Universal Plug & Play (UPnP) standard, see [Universal Plug and Play](#universal_plug_and_play) below.
+As far as I know, there's no formal documentation of the Sonos API available online, but it is fully described on the zone player itself, in line with the Universal Plug & Play (UPnP) standard, see [Universal Plug and Play](#universal-plug-and-play) below.
 
 Homebridge ZP uses this as well API; `ZpClient` provides a JSON interface to this API,
 at least to the part that's relevant to Homebridge ZP.
