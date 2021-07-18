@@ -30,10 +30,10 @@ Also, the reboot feature has been disabled.
 Some other info is still available at `http://x.x.x.x:1400/status` and at `http://x.x.x.x:1400/support/review`.
 
 ## Universal Plug and Play
+Technically, a zone player follows the Universal Plug and Play (UPnP) protocol.
 
 ### Discovery
-Technically, a zone player follows the Universal Plug and Play protocol.
-
+Zone players are discovered using UPnP.
 To search for zone players, use:
 ```
 $ npx upnp -z
@@ -44,9 +44,6 @@ $ npx upnp -dz
 ```
 
 ### Device Description
-Each zone player implements a web server on port 1400.
-This web server is used to control the zone player and to document its API.
-
 The UPnP device announcement contains a link to the device description, in `/xml/device_description.xml`, which lists the devices and services the zone player provides.
 Each zone player provides up to three devices: a `ZonePlayer`, a `MediaServer`, and a `MediaRenderer`.
 The `MediaRenderer` handles connecting to and playing music streams.
@@ -60,7 +57,8 @@ $ zp -H xx.xx.xx.xx description
 
 ### Services
 Each device provides a number of services, described in the corresponding service control point definition (SCDP), in `/xml/`_service_`1.xml`.
-Each service provides a control endpoint, `/`_device_`/`_service_`/Control` for sending SOAP actions, and an event subscription endpoint, `/`_device_`/`_service_`/Event` for subscribing to event notifications.
+Each service provides a control endpoint, `/`_device_`/`_service_`/Control` for sending SOAP actions,
+and an event subscription endpoint, `/`_device_`/`_service_`/Event` for subscribing to event notifications.
 A controller needs to provide a web server to receive these event notifications.
 
 To view the device description including the service control point definitions, translated to JSON, use:
@@ -68,7 +66,7 @@ To view the device description including the service control point definitions, 
 $ zp -H xx.xx.xx.xx description -S
 ```
 
-Like the Sonos app, `homebridge-zp` subscribes to the zone players, to show real-time updates of the zone player state.
+Like the Sonos app, Homebridge ZP subscribes to the zone players, to show real-time updates of the zone player state.
 It uses the following services:
 
 Device          | Service                 | Used for
@@ -82,16 +80,23 @@ Device          | Service                 | Used for
 `MediaRenderer` | `RenderingControl`      | Controlling volume and equaliser settings per zone.
 `MediaServer`   | `ContentDirectory`      | Discovering Sonos favourites.
  
-To see which services by which zone players `homebridge-zp` has subscribed to, look for a line in the Homebridge log:
+To see which services by which zone players Homebridge ZP has subscribed to, look for a line in the Homebridge log:
 ```
-[7/30/2019, 5:36:51 PM] [ZP] listening on http://192.168.xx.xx:57532/notify
+[7/30/2019, 5:36:51 PM] [ZP] listening on http://0.0.0.0:57532/notify
 ```
-and open that URL in your web browser.
+and open that URL in your web browser on the server running Homebridge.
+If you use a web browser on a different host, replace `0.0.0.0` by the IP address of the server running Homebridge.
 
-To see which SOAP actions `homebridge-zp` sends to each zone player, and which events it receives, run Homebridge with debugging enabled (`homebridge -D`).
+To see which SOAP actions Homebridge ZP sends to each zone player, and which events it receives, run Homebridge with debug mode enabled.
+The _Log Level_ characteristic determines the level of detail of the debug messages issued:
 
-To see the payload, translated to JSON, of the SOAP actions issued by `homebridge-zp` or by `zp`, set the `DEBUG` environment variable to `ZpClient:request:*`.
-To see the the payload in the original XML, set `DEBUG` to `ZpClient:http:*`.
+Log Level | Description
+--- | ---
+1 | List the calls made and responses and events received, but without any payload.
+2 | List the payload translated to JSON.
+3 | List the XML payload as sent to or received by the zone player.
+
+For `zp` specify `-D` for log level 1, `-DD` for level 2, or `-DDD` for level 3.
  
 To monitor the events a zone player issues, run:
 ```
