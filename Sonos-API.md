@@ -6,7 +6,7 @@ The zone players in a household communicate with each other using the same API.
 
 As far as I know, there's no formal documentation of the Sonos API available online, but it is fully described on the zone player itself, in line with the Universal Plug & Play (UPnP) standard, see [Universal Plug and Play](#universal-plug-and-play) below.
 
-Homebridge ZP uses this as well API; `ZpClient` provides a JSON interface to this API,
+Homebridge ZP uses this API as well; `ZpClient` provides a JSON interface to this API,
 at least to the part that's relevant to Homebridge ZP.
 The `zp` command-line utility provides a command-line interface to this API, see `zp --help` for more info.
 `ZpXmlParser` takes care of the XML to JSON translation of the response and notification payloads.
