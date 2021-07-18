@@ -11,12 +11,12 @@ at least to the part that's relevant to Homebridge ZP.
 The `zp` command-line utility provides a JSON-based command-line interface to this API, see `zp --help` for more info.
 `ZpXmlParser` takes care of the XML to JavaScript translation of the response and notification payloads.
 
-The API provides request/response calls (using POST) to control a zone player,
-and event notifications (using NOTIFY) to report the state of a zone player.
+The API provides request/response calls (using `POST`) to control a zone player,
+and event notifications (using `NOTIFY`) to report the state of a zone player.
 The zone players in a household sync their configurations (topology, music sources, favourites) using event notifications.
 
-To receive event notifications, you need to setup a web server that accepts the NOITFY command.
-The URI of this web server is passed to the zone player when subscribing (using SUBSCRIBE).
+To receive event notifications, you need to setup a web server that accepts the `NOTIFY` command.
+The URI of this web server is passed to the zone player when subscribing (using `SUBSCRIBE`).
 The web server
 The Sonos app also implements such a web server.
 So do Homebridge ZP, and, when needed, `zp`.
