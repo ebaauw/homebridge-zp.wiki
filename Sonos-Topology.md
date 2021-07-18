@@ -47,3 +47,4 @@ Zones can only be grouped with other zones from the same household; all zones in
 
 The Sonos app connects to one household at a time.
 Since the topology, music sources, and favourites are synced across all zone players in a household, the app randomly picks an **associated** zone player to report these.
+
