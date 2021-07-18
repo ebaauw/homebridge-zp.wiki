@@ -8,7 +8,7 @@ As far as I know, there's no formal documentation of the Sonos API available onl
 
 Homebridge ZP uses this API as well; `ZpClient` provides a JavaScript interface to this API,
 at least to the part that's relevant to Homebridge ZP.
-The `zp` command-line utility provides a JSON-based command-line interface to this API, see `zp --help` for more info.
+The `zp` command-line utility provides a JSON-based command-line interface to this API, issue `zp --help` for more info.
 `ZpXmlParser` takes care of the XML to JavaScript translation of the response and notification payloads.
 
 The API provides request/response calls (using `POST`) to control a zone player,
